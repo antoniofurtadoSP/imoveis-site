@@ -2571,32 +2571,66 @@
 function searchProperties(query) {
     if (!query || !allProperties || allProperties.length === 0) return [];
 
+    // Normaliza: minúsculas, sem acentos, sem pontuação (apenas a-z, 0-9, espaço e hífen).
     const normalizeSearch = (text) => String(text || '')
         .toLowerCase()
         .normalize('NFD')
         .replace(/[̀-ͯ]/g, '')
-        .replace(/[^a-z0-9\s-]/g, ' ')
-        .replace(/\s+/g, ' ')
+        .replace(/[^a-z0-9 -]/g, ' ')
+        .replace(/ +/g, ' ')
         .trim();
 
     const q = normalizeSearch(query);
-    const words = q.split(/\s+/).filter(Boolean);
+    if (!q) return [];
+    const words = q.split(' ').filter(Boolean);
+
+    const available = allProperties.filter(prop => {
+        const status = normalizeSearch(prop.status);
+        return !status || status === 'disponivel';
+    });
+
+    // ---------- 1) CÓDIGO DO IMÓVEL (IM0202, IM 202, cod 202, ref 202) ----------
+    // O código exibido no site é "IM" + id com 4 dígitos. Se houver código, a busca é exata.
+    const codeMatch = q.match(/(^| )(?:im|cod|codigo|ref|referencia) ?0*([0-9]+)( |$)/);
+    if (codeMatch) {
+        const idBusca = parseInt(codeMatch[2], 10);
+        return available
+            .filter(p => parseInt(p.id, 10) === idBusca)
+            .map(p => ({ ...p, score: 1000, matches: [] }));
+    }
+
     const numberWords = {
         'zero': 0, 'um': 1, 'uma': 1, 'dois': 2, 'duas': 2,
         'tres': 3, 'quatro': 4, 'cinco': 5, 'seis': 6,
         'sete': 7, 'oito': 8, 'nove': 9, 'dez': 10
     };
+    const toNumber = (raw) => /^[0-9]+$/.test(raw) ? Number(raw) : numberWords[raw];
 
-    // Extrai o número antes de quarto/dormitório/suíte, inclusive por extenso.
+    // ---------- 2) QUARTOS ----------
     let quartos = null;
-    const roomMatch = q.match(/(?:ate\s+|com\s+|de\s+|minimo\s+|no\s+)?(\d+|zero|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez)\s*(?:quartos?|dormitorios?|suites?)/i);
-    if (roomMatch) quartos = Number(roomMatch[1]) || numberWords[roomMatch[1]];
-    if (quartos === null) {
-        const roomFallback = q.match(/(\d+|zero|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez)\s*(?:quartos?|dormitorios?|suites?)/i);
-        if (roomFallback) quartos = Number(roomFallback[1]) || numberWords[roomFallback[1]];
+    let qSemFiltros = q;
+    const roomRegex = /(^| )(?:minimo |ate |com |de )?([0-9]+|zero|um|uma|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez) ?(?:quartos?|dormitorios?|suites?)( |$)/;
+    const roomMatch = q.match(roomRegex);
+    if (roomMatch) {
+        quartos = toNumber(roomMatch[2]);
+        qSemFiltros = qSemFiltros.replace(roomMatch[0], ' ');
     }
 
-    // Sinônimos comuns de tipo; o valor comparado é a categoria do cadastro.
+    // ---------- 3) PREÇO MÁXIMO ----------
+    // Só interpreta número como preço com palavra-chave (ate, r$, valor de...) ou com 4+ dígitos.
+    let price = null;
+    const priceCue = qSemFiltros.match(/(?:^| )(?:r|rs|ate|abaixo de|menos de|valor de|maximo|por|orcamento de)( [0-9]+(?: [0-9]{3})*)( mil)?(?: |$)/);
+    if (priceCue) {
+        let parsed = Number(priceCue[1].replace(/ /g, ''));
+        if (priceCue[2]) parsed *= 1000;
+        if (parsed >= 100) price = parsed;
+    } else {
+        const bare = qSemFiltros.match(/(?:^| )([0-9]{4,7})(?: |$)/);
+        if (bare) price = Number(bare[1]);
+    }
+    if (price) qSemFiltros = qSemFiltros.replace(/(?:r|rs|ate|abaixo de|menos de|valor de|maximo|por|orcamento de)? ?[0-9]+(?: [0-9]{3})*( mil)?/, ' ');
+
+    // ---------- 4) TIPO ----------
     const typeAliases = {
         'apartamento': 'apartamento', 'apartamentos': 'apartamento', 'apto': 'apartamento', 'aptos': 'apartamento', 'ap': 'apartamento',
         'flat': 'apartamento', 'flats': 'apartamento', 'studio': 'apartamento', 'studios': 'apartamento',
@@ -2614,99 +2648,96 @@ function searchProperties(query) {
         if (typeAliases[word]) { tipo = typeAliases[word]; break; }
     }
 
-    // Finalidade: contempla infinitivo, substantivo e expressões coloquiais.
+    // ---------- 5) FINALIDADE ----------
     let finalidade = null;
-    if (/(^|\s)(vender|venda|comprar|compra|adquirir|adquisicao)(\s|$)/.test(q)) finalidade = 'Venda';
-    if (/(^|\s)(alugar|aluguel|alugue|locar|locacao|arrendar|arrendamento)(\s|$)/.test(q) || q.includes('para morar')) finalidade = 'Locação';
+    if (/(^| )(vender|venda|comprar|compra|adquirir|adquisicao|comprar)( |$)/.test(q)) finalidade = 'Venda';
+    if (/(^| )(alugar|aluguel|alugue|aluga|locar|locacao|arrendar|arrendamento)( |$)/.test(q) || q.includes('para morar') || q.includes('pra morar')) finalidade = 'Locação';
 
-    // Preço máximo: entende R$ 2.500, até 2500, valor de 2500 etc.
-    let price = null;
-    const priceMatch = q.match(/(?:r\$|ate|abaixo de|menos de|valor de|por ate)?\s*(\d{1,3}(?:[.\s]\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)/i);
-    if (priceMatch) {
-        const raw = priceMatch[1].replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
-        const parsed = Number(raw);
-        if (parsed >= 100) price = parsed;
-    }
+    // ---------- 6) BAIRRO ----------
+    const stopLocation = ['com', 'por', 'ate', 'para', 'pra', 'que', 'e', 'ou', 'sem', 'perto', 'proximo'];
+    const containsPhrase = (text, phrase) => (' ' + text + ' ').includes(' ' + phrase + ' ');
 
-    // Bairro: procura primeiro o bairro cadastrado mais longo presente na frase.
-    // Assim, texto livre antes/depois do local não interfere na busca.
     let bairro = null;
-    let bairroOriginal = null;
     const knownNeighborhoods = [...new Set(allProperties.map(p => String(p.bairro || '').trim()).filter(Boolean))]
         .sort((a, b) => normalizeSearch(b).length - normalizeSearch(a).length);
     for (const candidate of knownNeighborhoods) {
         const candidateNorm = normalizeSearch(candidate);
-        if (!candidateNorm) continue;
-        // Evita que um bairro cadastrado com o mesmo nome de uma palavra de tipo
-        // (ex.: um imóvel com bairro preenchido como "Comercial" por engano) sequestre
-        // a busca por tipo, escondendo todos os outros imóveis do mesmo tipo em bairros reais.
-        if (typeAliases[candidateNorm]) continue;
-        if (q === candidateNorm || q.includes(candidateNorm)) {
-            bairro = candidateNorm;
-            bairroOriginal = candidate;
-            break;
-        }
+        if (!candidateNorm || typeAliases[candidateNorm]) continue;
+        if (containsPhrase(q, candidateNorm)) { bairro = candidateNorm; break; }
     }
-    // Fallback para consultas com "em/no/na ..." quando o bairro ainda não foi cadastrado.
+    // Fallback: texto depois de "em/no/na/nas/nos" (o bairro pode ser parcial, ex.: "penha" para "Penha de França").
     if (!bairro) {
-        const locationMatch = q.match(/(?:em|no|na|nas|nos)\s+([a-z0-9][a-z0-9\s-]*?)(?=\s+(?:com|de|por|ate|para|que|e)|$)/i);
-        if (locationMatch) {
-            bairro = normalizeSearch(locationMatch[1]);
-            bairroOriginal = locationMatch[1].trim();
+        const toks = qSemFiltros.split(' ').filter(Boolean);
+        let idx = -1;
+        toks.forEach((t, i) => { if (['em', 'no', 'na', 'nas', 'nos'].includes(t)) idx = i; });
+        if (idx >= 0) {
+            const parts = [];
+            for (let i = idx + 1; i < toks.length; i++) {
+                if (stopLocation.includes(toks[i]) || typeAliases[toks[i]]) break;
+                parts.push(toks[i]);
+            }
+            if (parts.length) bairro = parts.join(' ');
         }
     }
 
-    const available = allProperties.filter(prop => {
-        const status = normalizeSearch(prop.status);
-        return !status || status === 'disponivel';
-    });
-
+    // ---------- FILTROS ----------
     const typeMatches = (prop) => {
         if (!tipo) return true;
         const value = normalizeSearch(prop.tipo);
+        if (!value) return false;
         return value === tipo || value.includes(tipo) || tipo.includes(value) ||
             (tipo === 'apartamento' && /apto|flat|studio|loft|kitnet/.test(value)) ||
             (tipo === 'comercial' && /sala|loja|galpao|comercial/.test(value));
     };
-    const neighborhoodMatches = (prop) => !bairro || normalizeSearch(prop.bairro) === bairro ||
-        normalizeSearch(prop.bairro).includes(bairro) || bairro.includes(normalizeSearch(prop.bairro));
-    const purposeMatches = (prop) => !finalidade || normalizeSearch(prop.finalidade).includes(normalizeSearch(finalidade));
-    const roomsMatch = (prop) => !quartos || (parseInt(prop.quartos, 10) || 0) >= quartos;
+    const neighborhoodMatches = (prop) => {
+        if (!bairro) return true;
+        const pb = normalizeSearch(prop.bairro);
+        if (!pb) return false; // imóvel sem bairro NUNCA casa com busca por bairro
+        return pb === bairro || containsPhrase(pb, bairro) || containsPhrase(bairro, pb);
+    };
+    const purposeMatches = (prop) => {
+        if (!finalidade) return true;
+        const pf = normalizeSearch(prop.finalidade);
+        if (finalidade === 'Locação') return pf.includes('locacao') || pf.includes('aluguel') || pf.includes('alug');
+        return pf.includes('venda');
+    };
+    const roomsMatch = (prop) => quartos === null || (parseInt(prop.quartos, 10) || 0) >= quartos;
     const priceMatchProp = (prop) => {
         if (!price) return true;
-        const value = finalidade === 'Venda' ? Number(prop.valor_venda || 0) : Number(prop.valor_locacao || 0);
+        const usaVenda = finalidade === 'Venda' || (!finalidade && price >= 20000);
+        const value = usaVenda ? Number(prop.valor_venda || 0) : Number(prop.valor_locacao || 0);
         return !value || value <= price * 1.15;
     };
 
-    const strict = available.filter(p => neighborhoodMatches(p) && typeMatches(p) && purposeMatches(p) && roomsMatch(p) && priceMatchProp(p));
-    // Se a combinação completa não existir, relaxa somente critérios menos confiáveis
-    // (quartos/preço/tipo), mantendo bairro e finalidade quando informados.
-    let candidates = strict;
-    if (!candidates.length) candidates = available.filter(p => neighborhoodMatches(p) && purposeMatches(p) && roomsMatch(p));
-    if (!candidates.length) candidates = available.filter(p => neighborhoodMatches(p) && purposeMatches(p));
-    if (!candidates.length) candidates = available.filter(p => neighborhoodMatches(p) && typeMatches(p));
-    if (!candidates.length) candidates = available.filter(p => typeMatches(p) && purposeMatches(p));
-    if (!candidates.length) candidates = available;
+    const temCriterio = !!(bairro || tipo || finalidade || quartos !== null || price);
 
-    const queryTerms = q.split(/\s+/).filter(w => w.length > 3 && !['quero','preciso','gostaria','procuro','encontrar','imovel','imoveis','apartamento','casa','alugar','aluguel','comprar','venda','quartos','dormitorios'].includes(w));
+    // Relaxa só critérios menos confiáveis (preço, quartos, tipo), nesta ordem.
+    // Bairro e finalidade, quando informados, NUNCA são descartados.
+    let candidates = available.filter(p => neighborhoodMatches(p) && purposeMatches(p) && typeMatches(p) && roomsMatch(p) && priceMatchProp(p));
+    if (!candidates.length) candidates = available.filter(p => neighborhoodMatches(p) && purposeMatches(p) && typeMatches(p) && roomsMatch(p));
+    if (!candidates.length) candidates = available.filter(p => neighborhoodMatches(p) && purposeMatches(p) && typeMatches(p));
+    if (!candidates.length && !temCriterio) candidates = available;
+    if (!candidates.length) return [];
+
+    const stopTerms = ['quero', 'preciso', 'gostaria', 'procuro', 'encontrar', 'imovel', 'imoveis', 'apartamento', 'casa', 'alugar', 'aluguel', 'comprar', 'venda', 'quartos', 'dormitorios', 'locacao', 'para', 'pra', 'morar', 'bairro', 'com'];
+    const queryTerms = qSemFiltros.split(' ').filter(w => w.length > 3 && !stopTerms.includes(w) && !(bairro && containsPhrase(bairro, w)));
+
     const scored = candidates.map(prop => {
         let score = 0;
-        const propBairro = normalizeSearch(prop.bairro);
-        const propTipo = normalizeSearch(prop.tipo);
-        const propFinalidade = normalizeSearch(prop.finalidade);
-        if (bairro && (propBairro === bairro || propBairro.includes(bairro))) score += 100;
-        if (tipo && typeMatches(prop)) score += 45;
-        if (finalidade && purposeMatches(prop)) score += 40;
-        if (quartos && roomsMatch(prop)) score += 30;
+        if (bairro) score += 100;
+        if (tipo) score += 45;
+        if (finalidade) score += 40;
+        if (quartos !== null && roomsMatch(prop)) score += 30;
         if (price && priceMatchProp(prop)) score += 20;
         const searchable = normalizeSearch([prop.titulo, prop.descricao, prop.endereco, prop.bairro, prop.tipo].join(' '));
-        score += queryTerms.reduce((n, term) => n + (searchable.includes(term) ? 3 : 0), 0);
-        return { ...prop, score, matches: [] };
+        const hits = queryTerms.reduce((n, term) => n + (searchable.includes(term) ? 3 : 0), 0);
+        return { ...prop, score: score + hits, hits, matches: [] };
     });
-    scored.sort((a, b) => b.score - a.score);
-    // Retorna TODOS os resultados relevantes; a exibição é paginada em renderResults,
-    // então não há mais necessidade de truncar a lista aqui (nem em 30, nem em 12).
-    return scored;
+
+    // Sem nenhum critério estruturado (ex.: "casa com quintal" só por texto), exige ao menos 1 termo encontrado.
+    const result = temCriterio ? scored : scored.filter(p => p.hits > 0);
+    result.sort((a, b) => b.score - a.score);
+    return result;
 }
 // ============================================================
 // RENDERIZAR RESULTADOS - COM IMAGENS CORRIGIDAS
