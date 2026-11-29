@@ -4,9 +4,200 @@
     <Provider>Antonio Furtado Gestão Patrimonial Imobiliária</Provider>
     <Email>contato@antoniofurtado.com.br</Email>
     <ContactName>Antonio Furtado</ContactName>
-    <PublishDate>2026-11-28T16:05:00</PublishDate>
+    <PublishDate>2026-11-29T14:37:29</PublishDate>
   </Header>
   <Listings>
+    <Listing>
+      <ListingID>IMOB-00241</ListingID>
+      <Title>Casa para alugar em Jardim Ipanema (Zona Sul), São Paulo</Title>
+      <TransactionType>For Rent</TransactionType>
+      <PublicationType>STANDARD</PublicationType>
+      <DetailViewUrl>https://www.antoniofurtado.com.br/imovel_241.html</DetailViewUrl>
+      <Media>
+        <Item medium="image" caption="imagem1" primary="true">https://www.antoniofurtado.com.br/db_imagens/20261129125711_imgi_5_i2nD88Z3dMey8esMZ_1416a845b1804eaa.jpg</Item>
+        <Item medium="image" caption="imagem2">https://www.antoniofurtado.com.br/db_imagens/20261129125711_imgi_6_i2nD88Z3dMey8esMZ_1416a845b1c1b14f.jpg</Item>
+        <Item medium="image" caption="imagem3">https://www.antoniofurtado.com.br/db_imagens/20261129125711_imgi_9_i2nD88Z3dMey8esMZ_1416a845a9a8ee8a.jpg</Item>
+        <Item medium="image" caption="imagem4">https://www.antoniofurtado.com.br/db_imagens/20261129125711_imgi_10_i2nD88Z3dMey8esMZ_1416a845a8d8ae34.jpg</Item>
+        <Item medium="image" caption="imagem5">https://www.antoniofurtado.com.br/db_imagens/20261129125712_imgi_11_i2nD88Z3dMey8esMZ_1416a845a8b5b2ae.jpg</Item>
+        <Item medium="image" caption="imagem6">https://www.antoniofurtado.com.br/db_imagens/20261129125712_imgi_12_i2nD88Z3dMey8esMZ_1416a845a8f87c12.jpg</Item>
+        <Item medium="image" caption="imagem7">https://www.antoniofurtado.com.br/db_imagens/20261129125712_imgi_13_i2nD88Z3dMey8esMZ_1416a845a91ab4a6.jpg</Item>
+        <Item medium="image" caption="imagem8">https://www.antoniofurtado.com.br/db_imagens/20261129125712_imgi_14_i2nD88Z3dMey8esMZ_1416a845a938ce23.jpg</Item>
+        <Item medium="image" caption="imagem9">https://www.antoniofurtado.com.br/db_imagens/20261129125712_imgi_15_i2nD88Z3dMey8esMZ_1416a845a9686357.jpg</Item>
+        <Item medium="image" caption="imagem10">https://www.antoniofurtado.com.br/db_imagens/20261129125712_imgi_16_i2nD88Z3dMey8esMZ_1416a845a98a9166.jpg</Item>
+        <Item medium="image" caption="imagem11">https://www.antoniofurtado.com.br/db_imagens/20261129125712_imgi_17_i2nD88Z3dMey8esMZ_1416a845a9d86a9c.jpg</Item>
+        <Item medium="image" caption="imagem12">https://www.antoniofurtado.com.br/db_imagens/20261129125712_imgi_19_i2nD88Z3dMey8esMZ_1416a845aa18b767.jpg</Item>
+        <Item medium="image" caption="imagem13">https://www.antoniofurtado.com.br/db_imagens/20261129125712_imgi_21_i2nD88Z3dMey8esMZ_1416a845aa6ac74e.jpg</Item>
+        <Item medium="image" caption="imagem14">https://www.antoniofurtado.com.br/db_imagens/20261129125712_imgi_22_i2nD88Z3dMey8esMZ_1416a845aa88878c.jpg</Item>
+        <Item medium="image" caption="imagem15">https://www.antoniofurtado.com.br/db_imagens/20261129125713_imgi_23_i2nD88Z3dMey8esMZ_1416a845aaa865cf.jpg</Item>
+        <Item medium="image" caption="imagem16">https://www.antoniofurtado.com.br/db_imagens/20261129125713_imgi_24_i2nD88Z3dMey8esMZ_1416a845aacadaf8.jpg</Item>
+        <Item medium="image" caption="imagem17">https://www.antoniofurtado.com.br/db_imagens/20261129125713_imgi_18_i2nD88Z3dMey8esMZ_1416a845a9f89d2b.jpg</Item>
+        <Item medium="image" caption="imagem18">https://www.antoniofurtado.com.br/db_imagens/20261129125713_imgi_25_i2nD88Z3dMey8esMZ_1416a845aae8e1d3.jpg</Item>
+        <Item medium="image" caption="imagem19">https://www.antoniofurtado.com.br/db_imagens/20261129125713_imgi_31_i2nD88Z3dMey8esMZ_1416a845abb8fe0a.jpg</Item>
+        <Item medium="image" caption="imagem20">https://www.antoniofurtado.com.br/db_imagens/20261129125713_imgi_32_i2nD88Z3dMey8esMZ_1416a845abead11d.jpg</Item>
+        <Item medium="image" caption="imagem21">https://www.antoniofurtado.com.br/db_imagens/20261129125713_imgi_41_i2nD88Z3dMey8esMZ_1416a845adb4284a.jpg</Item>
+        <Item medium="image" caption="imagem22">https://www.antoniofurtado.com.br/db_imagens/20261129125713_imgi_42_i2nD88Z3dMey8esMZ_1416a845adf21526.jpg</Item>
+        <Item medium="image" caption="imagem23">https://www.antoniofurtado.com.br/db_imagens/20261129125713_imgi_26_i2nD88Z3dMey8esMZ_1416a845ab183937.jpg</Item>
+        <Item medium="image" caption="imagem24">https://www.antoniofurtado.com.br/db_imagens/20261129125713_imgi_28_i2nD88Z3dMey8esMZ_1416a845ab587ece.jpg</Item>
+        <Item medium="image" caption="imagem25">https://www.antoniofurtado.com.br/db_imagens/20261129125714_imgi_29_i2nD88Z3dMey8esMZ_1416a845ab78d70f.jpg</Item>
+        <Item medium="image" caption="imagem26">https://www.antoniofurtado.com.br/db_imagens/20261129125714_imgi_30_i2nD88Z3dMey8esMZ_1416a845ab9a7ec2.jpg</Item>
+        <Item medium="image" caption="imagem27">https://www.antoniofurtado.com.br/db_imagens/20261129125714_imgi_40_i2nD88Z3dMey8esMZ_1416a845ad7d1ab9.jpg</Item>
+        <Item medium="image" caption="imagem28">https://www.antoniofurtado.com.br/db_imagens/20261129125714_imgi_37_i2nD88Z3dMey8esMZ_1416a845acf8e5dd.jpg</Item>
+        <Item medium="image" caption="imagem29">https://www.antoniofurtado.com.br/db_imagens/20261129125714_imgi_38_i2nD88Z3dMey8esMZ_1416a845ad2a8287.jpg</Item>
+        <Item medium="image" caption="imagem30">https://www.antoniofurtado.com.br/db_imagens/20261129125714_imgi_27_i2nD88Z3dMey8esMZ_1416a845ab38da7d.jpg</Item>
+        <Item medium="image" caption="imagem31">https://www.antoniofurtado.com.br/db_imagens/20261129125714_imgi_48_i2nD88Z3dMey8esMZ_1416a845af73baca.jpg</Item>
+        <Item medium="image" caption="imagem32">https://www.antoniofurtado.com.br/db_imagens/20261129125714_imgi_44_i2nD88Z3dMey8esMZ_1416a845ae703b2a.jpg</Item>
+        <Item medium="image" caption="imagem33">https://www.antoniofurtado.com.br/db_imagens/20261129125714_imgi_43_i2nD88Z3dMey8esMZ_1416a845ae31a4b1.jpg</Item>
+        <Item medium="image" caption="imagem34">https://www.antoniofurtado.com.br/db_imagens/20261129125714_imgi_49_i2nD88Z3dMey8esMZ_1416a845afb1a33d.jpg</Item>
+        <Item medium="image" caption="imagem35">https://www.antoniofurtado.com.br/db_imagens/20261129125715_imgi_51_i2nD88Z3dMey8esMZ_1416a845b01224f4.jpg</Item>
+        <Item medium="image" caption="imagem36">https://www.antoniofurtado.com.br/db_imagens/20261129125715_imgi_47_i2nD88Z3dMey8esMZ_1416a845af317cc8.jpg</Item>
+        <Item medium="image" caption="imagem37">https://www.antoniofurtado.com.br/db_imagens/20261129125715_imgi_50_i2nD88Z3dMey8esMZ_1416a845afdeedfa.jpg</Item>
+        <Item medium="image" caption="imagem38">https://www.antoniofurtado.com.br/db_imagens/20261129125715_imgi_53_i2nD88Z3dMey8esMZ_1416a845b091a947.jpg</Item>
+        <Item medium="image" caption="imagem39">https://www.antoniofurtado.com.br/db_imagens/20261129125715_imgi_55_i2nD88Z3dMey8esMZ_1416a845b0f22868.jpg</Item>
+        <Item medium="image" caption="imagem40">https://www.antoniofurtado.com.br/db_imagens/20261129125715_imgi_45_i2nD88Z3dMey8esMZ_1416a845aeb16ebf.jpg</Item>
+        <Item medium="image" caption="imagem41">https://www.antoniofurtado.com.br/db_imagens/20261129125715_imgi_46_i2nD88Z3dMey8esMZ_1416a845aeeea064.jpg</Item>
+        <Item medium="image" caption="imagem42">https://www.antoniofurtado.com.br/db_imagens/20261129125715_imgi_52_i2nD88Z3dMey8esMZ_1416a845b04ed1cc.jpg</Item>
+        <Item medium="image" caption="imagem43">https://www.antoniofurtado.com.br/db_imagens/20261129125715_imgi_54_i2nD88Z3dMey8esMZ_1416a845b0bf36ca.jpg</Item>
+      </Media>
+      <Details>
+        <UsageType>Residential</UsageType>
+        <PropertyType>Residential / Casa</PropertyType>
+        <Description>Casa à venda ou locação no Jardim Ipanema (Zona Sul), próxima à Avenida Atlântica. Terreno de 966 m², 306 m² de área útil, 3 dormitórios (1 suíte com closet), lareira, piscina, churrasqueira e edícula.
+Descrição do Imóvel
+Excelente oportunidade de casa residencial disponível para venda ou locação no Jardim Ipanema, na Zona Sul de São Paulo, com fácil acesso e proximidade à Avenida Atlântica. Com terreno amplo de 966 m² e 306 m² de área útil, o imóvel oferece privacidade, conforto e integração entre os ambientes internos e a área de lazer.
+Distribuição e Ambientes Internos
+Dormitórios: 3 quartos bem distribuídos, sendo 1 suíte equipada com closet.
+Área Social: Sala ampla configurada para 2 ambientes e equipada com lareira, proporcionando conforto térmico e aconchego.
+Cozinha e Serviços: Cozinha funcional integrada à copa, lavabo, banheiro social e infraestrutura completa com rede de esgoto, energia elétrica e rua pavimentada.
+Área Externa e Lazer
+Lazer Privativo: Quintal espaçoso com piscina e área de churrasqueira, ideal para recepções e momentos em família.
+Edícula: Espaço independente nos fundos com dependência completa de empregada (quarto e banheiro de serviço).
+Valores e Condições
+Venda: R$ 2.499.000,00
+Locação: R$ 13.000,00/mês
+IPTU: R$ 1.792,98/mês
+Requisitos para Locação: Comprovação de renda mínima de R$ 44.400,00 (com possibilidade de composição por até 4 pessoas), aplicável para Pessoa Física, Pessoa Jurídica ou MEI.</Description>
+        <RentalPrice currency="BRL">13000</RentalPrice>
+        <PropertyAdministrationFee currency="BRL">0</PropertyAdministrationFee>
+        <YearlyTax currency="BRL">1792.98</YearlyTax>
+        <LotArea unit="square metres">966</LotArea>
+        <LivingArea unit="square metres">306</LivingArea>
+        <Bedrooms>3</Bedrooms>
+        <Suites>1</Suites>
+        <Bathrooms>2</Bathrooms>
+        <Garage type="Parking Space">0</Garage>
+      </Details>
+      <Location displayAddress="Street">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">SP</State>
+        <City>São Paulo</City>
+        <Neighborhood>Jardim Ipanema (Zona Sul)</Neighborhood>
+        <Address>Rua José Cardoso Coutinho</Address>
+        <StreetNumber>7</StreetNumber>
+        <PostalCode>04784-250</PostalCode>
+        <Latitude>-23.6922613</Latitude>
+        <Longitude>-46.712529</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Antonio Furtado</Name>
+        <Email>contato@antoniofurtado.com.br</Email>
+        <Website>https://www.antoniofurtado.com.br</Website>
+        <OfficeName>Antonio Furtado Gestão Patrimonial Imobiliária</OfficeName>
+      </ContactInfo>
+    </Listing>
+    <Listing>
+      <ListingID>IMOB-00240</ListingID>
+      <Title>Casa à venda em Vila Homero Thon, Santo André</Title>
+      <TransactionType>For Sale</TransactionType>
+      <PublicationType>STANDARD</PublicationType>
+      <DetailViewUrl>https://www.antoniofurtado.com.br/imovel_240.html</DetailViewUrl>
+      <Media>
+        <Item medium="image" caption="imagem1" primary="true">https://www.antoniofurtado.com.br/db_imagens/20261129123500_imgi_8_i65L5i33n_25666bc97f170fac.jpg</Item>
+        <Item medium="image" caption="imagem2">https://www.antoniofurtado.com.br/db_imagens/20261129123501_imgi_10_i65L5i33n_25666bc97ef1e81c.jpg</Item>
+        <Item medium="image" caption="imagem3">https://www.antoniofurtado.com.br/db_imagens/20261129123501_imgi_11_i65L5i33n_25666bc97f4001f0.jpg</Item>
+        <Item medium="image" caption="imagem4">https://www.antoniofurtado.com.br/db_imagens/20261129123501_imgi_5_i65L5i33n_25666bc9838822d0.jpg</Item>
+        <Item medium="image" caption="imagem5">https://www.antoniofurtado.com.br/db_imagens/20261129123501_imgi_12_i65L5i33n_25666bc98250ba19.jpg</Item>
+        <Item medium="image" caption="imagem6">https://www.antoniofurtado.com.br/db_imagens/20261129123501_imgi_7_i65L5i33n_25666bc983c9ddad.jpg</Item>
+        <Item medium="image" caption="imagem7">https://www.antoniofurtado.com.br/db_imagens/20261129123501_imgi_9_i65L5i33n_25666bc97ecad78f.jpg</Item>
+        <Item medium="image" caption="imagem8">https://www.antoniofurtado.com.br/db_imagens/20261129123501_imgi_13_i65L5i33n_25666bc982025f01.jpg</Item>
+        <Item medium="image" caption="imagem9">https://www.antoniofurtado.com.br/db_imagens/20261129123501_imgi_4_i65L5i33n_25666bc98365d664.jpg</Item>
+        <Item medium="image" caption="imagem10">https://www.antoniofurtado.com.br/db_imagens/20261129123501_imgi_6_i65L5i33n_25666bc983aa8ae6.jpg</Item>
+        <Item medium="image" caption="imagem11">https://www.antoniofurtado.com.br/db_imagens/20261129123502_imgi_14_i65L5i33n_25666bc97f61df44.jpg</Item>
+        <Item medium="image" caption="imagem12">https://www.antoniofurtado.com.br/db_imagens/20261129123502_imgi_15_i65L5i33n_25666bc97f806ee5.jpg</Item>
+        <Item medium="image" caption="imagem13">https://www.antoniofurtado.com.br/db_imagens/20261129123502_imgi_17_i65L5i33n_25666bc97fc1e5cf.jpg</Item>
+        <Item medium="image" caption="imagem14">https://www.antoniofurtado.com.br/db_imagens/20261129123502_imgi_16_i65L5i33n_25666bc97fa1a7ed.jpg</Item>
+        <Item medium="image" caption="imagem15">https://www.antoniofurtado.com.br/db_imagens/20261129123502_imgi_18_i65L5i33n_25666bc97fe02629.jpg</Item>
+        <Item medium="image" caption="imagem16">https://www.antoniofurtado.com.br/db_imagens/20261129123502_imgi_19_i65L5i33n_25666bc98004dc89.jpg</Item>
+        <Item medium="image" caption="imagem17">https://www.antoniofurtado.com.br/db_imagens/20261129123502_imgi_20_i65L5i33n_25666bc98021f997.jpg</Item>
+        <Item medium="image" caption="imagem18">https://www.antoniofurtado.com.br/db_imagens/20261129123502_imgi_22_i65L5i33n_25666bc980688283.jpg</Item>
+        <Item medium="image" caption="imagem19">https://www.antoniofurtado.com.br/db_imagens/20261129123502_imgi_23_i65L5i33n_25666bc9808a3d27.jpg</Item>
+        <Item medium="image" caption="imagem20">https://www.antoniofurtado.com.br/db_imagens/20261129123503_imgi_26_i65L5i33n_25666bc980e6d222.jpg</Item>
+        <Item medium="image" caption="imagem21">https://www.antoniofurtado.com.br/db_imagens/20261129123503_imgi_27_i65L5i33n_25666bc9810537ba.jpg</Item>
+        <Item medium="image" caption="imagem22">https://www.antoniofurtado.com.br/db_imagens/20261129123503_imgi_21_i65L5i33n_25666bc9804809df.jpg</Item>
+        <Item medium="image" caption="imagem23">https://www.antoniofurtado.com.br/db_imagens/20261129123503_imgi_30_i65L5i33n_25666bc981628e64.jpg</Item>
+        <Item medium="image" caption="imagem24">https://www.antoniofurtado.com.br/db_imagens/20261129123503_imgi_24_i65L5i33n_25666bc980abfa61.jpg</Item>
+        <Item medium="image" caption="imagem25">https://www.antoniofurtado.com.br/db_imagens/20261129123503_imgi_25_i65L5i33n_25666bc980c97e0a.jpg</Item>
+        <Item medium="image" caption="imagem26">https://www.antoniofurtado.com.br/db_imagens/20261129123503_imgi_28_i65L5i33n_25666bc98124cd26.jpg</Item>
+        <Item medium="image" caption="imagem27">https://www.antoniofurtado.com.br/db_imagens/20261129123503_imgi_29_i65L5i33n_25666bc981407056.jpg</Item>
+        <Item medium="image" caption="imagem28">https://www.antoniofurtado.com.br/db_imagens/20261129123503_imgi_31_i65L5i33n_25666bc98184ec95.jpg</Item>
+        <Item medium="image" caption="imagem29">https://www.antoniofurtado.com.br/db_imagens/20261129123504_imgi_32_i65L5i33n_25666bc981a166fd.jpg</Item>
+        <Item medium="image" caption="imagem30">https://www.antoniofurtado.com.br/db_imagens/20261129123504_imgi_33_i65L5i33n_25666bc981c04424.jpg</Item>
+        <Item medium="image" caption="imagem31">https://www.antoniofurtado.com.br/db_imagens/20261129123504_imgi_38_i65L5i33n_25666bc982bf2f92.jpg</Item>
+        <Item medium="image" caption="imagem32">https://www.antoniofurtado.com.br/db_imagens/20261129123504_imgi_36_i65L5i33n_25666bc98276c566.jpg</Item>
+        <Item medium="image" caption="imagem33">https://www.antoniofurtado.com.br/db_imagens/20261129123504_imgi_39_i65L5i33n_25666bc982e25e21.jpg</Item>
+        <Item medium="image" caption="imagem34">https://www.antoniofurtado.com.br/db_imagens/20261129123504_imgi_40_i65L5i33n_25666bc9830762fa.jpg</Item>
+        <Item medium="image" caption="imagem35">https://www.antoniofurtado.com.br/db_imagens/20261129123504_imgi_41_i65L5i33n_25666bc98327fe58.jpg</Item>
+        <Item medium="image" caption="imagem36">https://www.antoniofurtado.com.br/db_imagens/20261129123504_imgi_42_i65L5i33n_25666bc98347223a.jpg</Item>
+        <Item medium="image" caption="imagem37">https://www.antoniofurtado.com.br/db_imagens/20261129123504_imgi_37_i65L5i33n_25666bc98298ef0e.jpg</Item>
+        <Item medium="image" caption="imagem38">https://www.antoniofurtado.com.br/db_imagens/20261129123505_imgi_56_iFLDUG5ii_2896abac9ed65780.jpg</Item>
+        <Item medium="image" caption="imagem39">https://www.antoniofurtado.com.br/db_imagens/20261129123505_imgi_35_i65L5i33n_25666bc9822cbfd5.jpg</Item>
+        <Item medium="image" caption="imagem40">https://www.antoniofurtado.com.br/db_imagens/20261129123505_imgi_34_i65L5i33n_25666bc981ded3fb.jpg</Item>
+      </Media>
+      <Details>
+        <UsageType>Residential</UsageType>
+        <PropertyType>Residential / Casa</PropertyType>
+        <Description>Sobrado Residencial de Alto Padrão à Venda na Vila Homero Thon, Santo André - SP
+Excelente oportunidade de investimento e moradia em uma das regiões mais valorizadas de Santo André. Este amplo sobrado residencial na Vila Homero Thon oferece 704 m² de área útil em um terreno de 1.021,77 m², combinando conforto, espaço interno generoso e uma infraestrutura completa de lazer.
+Destaques do Imóvel:
+Área Íntima: 5 dormitórios espaçosos, sendo 4 suítes equipadas com varanda e armários embutidos.
+Áreas Sociais e Internas: Sala ampla configurada para 3 ambientes (estar, TV e jantar), além de uma segunda sala de estar de grandes dimensões. Conta também com cozinha planejada com armários, biblioteca privativa, adega e sala refrigerada.
+Lazer e Área Externa (Edícula): Quintal com jardim, piscina grande, salão de festas amplo e área externa superior. Espaço gourmet equipado com churrasqueira, forno de pizza, cozinha de apoio, sala grande e 2 banheiros.
+Infraestrutura e Vagas: Lavanderia, dependência de empregada completa (quarto e banheiro) e 7 vagas de garagem.
+Localização Estratégica:
+Situado em região nobre da Vila Homero Thon, em Santo André, a apenas 150 metros do Atrium Shopping. O imóvel está próximo ao Hipermercado Carrefour e ao Estádio Bruno José Daniel, contando com fácil acesso às principais vias da região, como a Avenida Santos Dumont, Avenida Queiroz Filho e Rua Giovanni Battista Pirelli.
+Valores e Informações Gerais:
+Valor de Venda: R$ 2.900.000,00
+IPTU: R$ 4.054,48/mês
+Área Total: 1.021,77 m²
+Área Útil: 704,00 m²</Description>
+        <ListPrice currency="BRL">2900000</ListPrice>
+        <PropertyAdministrationFee currency="BRL">0</PropertyAdministrationFee>
+        <YearlyTax currency="BRL">4054.48</YearlyTax>
+        <LotArea unit="square metres">1021</LotArea>
+        <LivingArea unit="square metres">704</LivingArea>
+        <Bedrooms>5</Bedrooms>
+        <Suites>4</Suites>
+        <Bathrooms>6</Bathrooms>
+        <Garage type="Parking Space">7</Garage>
+      </Details>
+      <Location displayAddress="Street">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">SP</State>
+        <City>Santo André</City>
+        <Neighborhood>Vila Homero Thon</Neighborhood>
+        <Address>Avenida Pedro Américo</Address>
+        <StreetNumber>468</StreetNumber>
+        <Complement>de 101 a 1849 - lado ímpar</Complement>
+        <PostalCode>09110-560</PostalCode>
+        <Latitude>-23.5506507</Latitude>
+        <Longitude>-46.6333824</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Antonio Furtado</Name>
+        <Email>contato@antoniofurtado.com.br</Email>
+        <Website>https://www.antoniofurtado.com.br</Website>
+        <OfficeName>Antonio Furtado Gestão Patrimonial Imobiliária</OfficeName>
+      </ContactInfo>
+    </Listing>
     <Listing>
       <ListingID>IMOB-00239</ListingID>
       <Title>Apartamento à venda em Pinheiros, São Paulo</Title>
